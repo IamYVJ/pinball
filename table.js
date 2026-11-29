@@ -78,7 +78,7 @@
       { px: 370, py: 880, sx: -1 }
     ],
     flipper: { L: 88, r0: 12, r1: 6, rest: 28 * Math.PI / 180, up: -22 * Math.PI / 180 },
-    lane: { x: 540, rest: 979, floor: 991, left: 520, right: 560, top: 330 },
+    lane: { x: 540, rest: 950, floor: 991, left: 520, right: 560, top: 330 },
     inlanes: [{ x1: 76, x2: 110, y: 790 }, { x1: 430, x2: 464, y: 790 }]
   };
   window.TABLE = T;

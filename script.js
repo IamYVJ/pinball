@@ -7,9 +7,9 @@
   var R = T.R;
   var K = {
     G: 1250, MAXV: 2600, DRAG: 0.9998, SUB: 4, STEP: 1 / 120,
-    E_POST: 0.55, E_BUMP: 0.5, BUMP_K: 640, SLING_K: 720,
+    E_POST: 0.55, E_BUMP: 0.5, BUMP_K: 640, SLING_K: 480,
     FLIP_W: 18, FLIP_E: 0.3, FLIP_MU: 0.12, WALL_MU: 0.05,
-    PLUNGE_MAX: 2000, PLUNGE_TIME: 1.0, SAVE_T: 8, BALLS: 3, TILT_AT: 3
+    PLUNGE_MAX: 2000, PLUNGE_MIN: 1350, PLUNGE_TIME: 0.8, PULL_PX: 30, SAVE_T: 8, BALLS: 3, TILT_AT: 3
   };
   var RANKS = ['Observer', 'Surveyor', 'Navigator', 'Astronomer'];
   var SURVEYS = [
@@ -175,7 +175,7 @@
   }
   function launch(power) {
     var jitter = 1 + (Math.random() - 0.5) * 0.06;
-    ball.vx = 0; ball.vy = -power * K.PLUNGE_MAX * jitter;
+    ball.vx = 0; ball.vy = -(K.PLUNGE_MIN + power * (K.PLUNGE_MAX - K.PLUNGE_MIN)) * jitter;
     mode = 'play'; G.playT = 0; snd.plunge();
   }
   function drainBall() {
@@ -219,7 +219,7 @@
   function setPull(on) {
     if (on === pulling) return;
     pulling = on;
-    if (!on && mode === 'launch' && !paused && pull > 0.04) { var p = pull; pull = 0; launch(p); }
+    if (!on && mode === 'launch' && !paused && pull > 0.02) launch(pull);
     else if (!on) pull = 0;
   }
   function nudge(dx, dy) {
@@ -466,7 +466,7 @@
 
     if (mode === 'launch') {
       if (pulling) pull = Math.min(1, pull + dt / K.PLUNGE_TIME);
-      ball.y = T.lane.rest + pull * 18;
+      ball.y = T.lane.rest + pull * K.PULL_PX;
     } else if (mode === 'play') {
       G.playT += dt;
       if (ball.hold > 0) {
@@ -477,7 +477,7 @@
         }
       }
       physics(dt);
-      if (pulling) pull = Math.min(1, pull + dt / K.PLUNGE_TIME); else pull = Math.max(0, pull - dt * 6);
+      pull = Math.max(0, pull - dt * 7);
       var sp = Math.hypot(ball.vx, ball.vy);
       // fell back into the plunger lane
       if (ball.x > T.lane.left && ball.y > 940 && sp < 40 && ball.hold <= 0) { mode = 'launch'; pull = 0; ball.vx = ball.vy = 0; ball.x = T.lane.x; ball.y = T.lane.rest; toast('Hold space, release to launch', 1800); }
@@ -601,11 +601,11 @@
       ctx.beginPath(); ctx.arc(f.px, f.py, 3, 0, Math.PI * 2); ctx.fillStyle = c.surface; ctx.fill();
     });
     // plunger
-    var py = T.lane.rest + 14 + pull * 18;
+    var py = (mode === 'launch' ? ball.y : T.lane.rest + pull * K.PULL_PX) + R + 1;
     ctx.strokeStyle = c.muted; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(540, 991);
-    for (var z = 1; z <= 5; z++) ctx.lineTo(540 + (z % 2 ? 7 : -7), 991 - (991 - py) * z / 5);
-    ctx.stroke();
-    ctx.fillStyle = c.ink; ctx.fillRect(530, py, 20, 3);
+    for (var z = 1; z <= 7; z++) ctx.lineTo(540 + (z % 2 ? 8 : -8), 991 - (991 - py) * z / 7);
+    ctx.lineTo(540, py); ctx.stroke();
+    ctx.fillStyle = c.ink; ctx.fillRect(528, py - 3, 24, 3);
     if (mode === 'launch') {
       ctx.strokeStyle = c.accent; ctx.lineWidth = 2; line(572, 985, 572, 985 - pull * 120);
     }
