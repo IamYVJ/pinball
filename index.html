@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Pinball: one quiet table, three balls. Plain HTML, CSS and JavaScript." />
+  <title>Pinball</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('pinball.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-mode="pinball">
+  <main class="app">
+    <header class="top" id="top">
+      <div class="brand"><h1 class="wordmark">Pinball</h1><span class="mode">Meridian</span></div>
+      <div class="hud" id="hud">
+        <span class="hud__item"><span class="hud__k">Ball</span><span class="hud__v" id="h-ball">1/3</span></span>
+        <span class="hud__item"><span class="hud__k">Score</span><span class="hud__v" id="h-score">00000000</span></span>
+        <span class="hud__item"><span class="hud__k">Bonus</span><span class="hud__v" id="h-mult">&times;1</span></span>
+        <span class="hud__item"><span class="hud__k">Rank</span><span class="hud__v" id="h-rank">Observer</span></span>
+      </div>
+      <div class="tools">
+        <button type="button" class="link" id="b-pause">Pause</button>
+        <button type="button" class="link" id="b-mute" aria-pressed="false">Sound on</button>
+        <button type="button" class="link" id="b-theme">Theme: auto</button>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" tabindex="-1">
+      <canvas id="game" role="img" aria-label="Pinball table"></canvas>
+      <div class="toast" id="toast" aria-hidden="true"></div>
+
+      <div class="overlay" id="ov-menu" role="dialog" aria-modal="true" aria-labelledby="t-menu" hidden>
+        <h2 class="display display--sm" id="t-menu">Pinball</h2>
+        <p class="sub">One table. Three balls. Keep it in the light.</p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="b-play" data-primary>Play</button>
+        </div>
+        <dl class="table keys">
+          <dt>Flippers</dt><dd>Z &nbsp; /</dd>
+          <dt>Launch</dt><dd>Hold Space</dd>
+          <dt>Nudge</dt><dd>Q &nbsp; C &nbsp; E</dd>
+          <dt>Pause</dt><dd>P</dd>
+        </dl>
+        <p class="label">Best <span class="num" id="best-menu">00000000</span></p>
+      </div>
+
+      <div class="overlay" id="ov-pause" role="dialog" aria-modal="true" aria-labelledby="t-pause" hidden>
+        <h2 class="h2" id="t-pause">Paused.</h2>
+        <div class="actions">
+          <button type="button" class="btn primary" id="b-resume" data-primary>Resume</button>
+          <button type="button" class="btn" id="b-restart">New game</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="ov-over" role="dialog" aria-modal="true" aria-labelledby="t-over" hidden>
+        <h2 class="h2" id="t-over">Game over.</h2>
+        <dl class="table" id="ov-table"></dl>
+        <p class="label accent" id="ov-new" hidden>New best</p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="b-again" data-primary>Play again</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="touch" id="touch">
+      <button type="button" class="tbtn tbtn--wide" id="t-left" aria-label="Left flipper">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="tbtn tbtn--jump" id="t-plunge" aria-label="Plunger (hold, then release)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
+      </button>
+      <button type="button" class="tbtn tbtn--wide" id="t-right" aria-label="Right flipper">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+
+    <p class="hint" id="hint">Z / flippers &middot; hold Space to pull, release to launch &middot; Q C E nudge &middot; P pause &middot; M mute</p>
+    <footer class="fine" id="fine" hidden>
+      <p class="visitor-counter" hidden><span id="visitor-count" class="visitor-count">&mdash;</span> visitors</p>
+    </footer>
+    <div class="sr" id="sr" aria-live="polite"></div>
+  </main>
+
+  <script src="table.js"></script>
+  <script src="script.js"></script>
+  <script src="counter.js" defer></script>
+  <script data-goatcounter="https://yvj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
