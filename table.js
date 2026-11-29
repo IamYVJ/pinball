@@ -42,12 +42,12 @@
   // Lower-field geometry (left, mirrored right).
   pair(20, 600, 50, 690);                      // deflector: keeps the wall from feeding the outlane
   pair(76, 715, 76, 815, { e: 0.45 });         // inlane / outlane divider
-  pair(76, 815, 166, 878, { kind: 'guide' });  // inlane floor into the flipper
+  pair(76, 815, 176, 869, { kind: 'guide' });  // inlane floor into the flipper
 
   // Slingshots. The long edge A-C kicks; the other two are plain wall.
-  pair(110, 690, 110, 800);
-  pair(110, 800, 162, 838);
-  pair(110, 690, 162, 838, { kind: 'sling', nx: 0.9363, ny: -0.3433, e: 0.4, r: 3 });
+  pair(110, 690, 110, 780);
+  pair(110, 780, 162, 825);
+  pair(110, 690, 162, 825, { kind: 'sling', nx: 0.933, ny: -0.359, e: 0.4, r: 3 });
 
   // Phase targets: four short bars along the left wall, facing right.
   var targets = [];

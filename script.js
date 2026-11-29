@@ -168,7 +168,7 @@
     mode = 'launch'; pull = 0; pulling = false;
     ball.x = T.lane.x; ball.y = T.lane.rest; ball.vx = ball.vy = 0; ball.hold = 0; ball.trail.length = 0;
     G.tilt = 0; G.tilted = false; G.playT = 0;
-    if (!G.saved) { G.mult = 1; G.lanes = [false, false, false, false]; G.bumps = 0; G.hits = 0; G.spins = 0; }
+    if (!G.saved) { G.saveUsed = false; G.mult = 1; G.lanes = [false, false, false, false]; G.bumps = 0; G.hits = 0; G.spins = 0; }
     G.saved = false;
     hud();
     toast('Hold space, release to launch', 2000);
@@ -180,8 +180,8 @@
   }
   function drainBall() {
     snd.drain();
-    if (G.playT < K.SAVE_T && !G.tilted) {
-      G.saved = true; toast('Ball saved', 1800); beginBall(); return;
+    if (G.playT < K.SAVE_T && !G.tilted && !G.saveUsed) {
+      G.saved = true; G.saveUsed = true; toast('Ball saved', 1800); beginBall(); return;
     }
     var bonus = G.tilted ? 0 : (G.bumps * 100 + G.hits * 500 + Math.round(G.spins) * 10) * G.mult;
     add(bonus);
